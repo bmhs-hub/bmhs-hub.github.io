@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 학교 버전에 맞춰 심플하게 변경한 탭 제목 -->
+    <title>School</title>
+
+    <!-- 1. 기본 파비콘 (첨부해주신 검은색 학사모 디자인 내장 및 크기 맞춤) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,16 10,38 50,60 82,42.4 82,66 90,66 90,38' fill='%23000000'/%3E%3Cpolygon points='23,51 50,65.8 77,51 77,70 50,84 23,70' fill='%23000000'/%3E%3C/svg%3E">
+
+    <!-- 2. 크롬 지구본 캐시를 완전히 지우고 학사모 파비콘을 강제로 띄우는 스크립트 -->
+    <script>
+        window.addEventListener('load', function() {
+            const oldLinks = document.querySelectorAll("link[rel*='icon']");
+            oldLinks.forEach(el => el.parentNode.removeChild(el));
+
+            // 첨부해주신 이미지와 동일한 학사모 아이콘을 동그라미 크기 비율에 맞춰 PNG로 즉석 생성
+            const canvas = document.createElement('canvas');
+            canvas.width = 128;
+            canvas.height = 128;
+            const ctx = canvas.getContext('2d');
+            const s = 128 / 100;
+
+            ctx.fillStyle = '#000000';
+
+            // 1) 학사모 윗부분 (마름모 지붕 + 우측 술)
+            ctx.beginPath();
+            ctx.moveTo(50 * s, 16 * s);
+            ctx.lineTo(10 * s, 38 * s);
+            ctx.lineTo(50 * s, 60 * s);
+            ctx.lineTo(82 * s, 42.4 * s);
+            ctx.lineTo(82 * s, 66 * s);
+            ctx.lineTo(90 * s, 66 * s);
+            ctx.lineTo(90 * s, 38 * s);
+            ctx.closePath();
+            ctx.fill();
+
+            // 2) 학사모 아랫부분 (몸통)
+            ctx.beginPath();
+            ctx.moveTo(23 * s, 51 * s);
+            ctx.lineTo(50 * s, 65.8 * s);
+            ctx.lineTo(77 * s, 51 * s);
+            ctx.lineTo(77 * s, 70 * s);
+            ctx.lineTo(50 * s, 84 * s);
+            ctx.lineTo(23 * s, 70 * s);
+            ctx.closePath();
+            ctx.fill();
+
+            const newLink = document.createElement('link');
+            newLink.type = 'image/png';
+            newLink.rel = 'icon';
+            newLink.href = canvas.toDataURL('image/png');
+            document.head.appendChild(newLink);
+        });
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body { 
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background-color: #000000; /* 리얼 블랙 배경 */
+            color: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* 화면 수직/수평 중앙 정렬 */
+            min-height: 100vh;
+            padding: 40px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        /* 링크 버튼 모음 영역 */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 둥근 직사각형 버튼 */
+        .link-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 68px;
+            padding: 12px 24px;
+            background-color: #e2e2e2; 
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111111;
+            cursor: pointer; /* 마우스 올렸을 때 손가락 모양 유지 */
+            /* 배경색 전환을 0.2초 동안 부드럽게 설정 */
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            user-select: none; /* 텍스트 드래그 방지 */
+        }
+
+        .link-btn:hover {
+            background-color: #888888; /* 호버 시 사진 속 회색 톤으로 변경 */
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+        }
+
+        /* 구역 나눔 구분선 스타일 */
+        .section-divider {
+            height: 1px;
+            background-color: #000000; 
+            margin: 12px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 심플 링크 버튼 모음 -->
+        <div class="links-container">
+            
+            <!-- 1. Essay -->
+            <div class="link-btn" onclick="window.open('https://nbed-my.sharepoint.com/my?id=%2Fpersonal%2Fkevkwo81404_nbss_nbed_nb_ca%2FDocuments%2FMe%2Fessay&viewid=ae799b24-2560-42f8-8305-d823f9556042&share=cgoreGbJuvVERY6dzSY68g_KEgUC_xFuZn72q8NO7uBPda4Uiw/', '_blank')">
+                <span>Essay</span>
+            </div>
+
+            <!-- 2. Portfolio -->
+            <div class="link-btn" onclick="window.open('https://drive.google.com', '_blank')">
+                <span>Portfolio</span>
+            </div>
+
+            <!-- 3. Canva -->
+            <div class="link-btn" onclick="window.open('https://www.canva.com/', '_blank')">
+                <span>Canva</span>
+            </div>
+
+            <!-- 4. Github -->
+            <div class="link-btn" onclick="window.open('https://notebook.google.com/?icid=home_maincta&original_referer=https:%2F%2Fnotebook.google%23&pli=1', '_blank')">
+                <span>Note LM</span>
+            </div>
+
+            <!-- 구역 나눔 구분선 -->
+            <div class="section-divider"></div>
+
+            <!-- 5. BMHS -->
+            <div class="link-btn" onclick="window.open('https://bmhs.nbed.ca/bmhs-bell-schedule-2025-26/', '_blank')">
+                <span>BMHS</span>
+            </div>
+
+            <!-- 6. Yearbook -->
+            <div class="link-btn" onclick="window.open('https://yearbookavenue.jostens.com/yto/login', '_blank')">
+                <span>Yearbook</span>
+            </div>
+
+            <!-- 7. Blueprint -->
+            <div class="link-btn" onclick="window.open('https://app.myblueprint.ca/?returnUrl=/student/dashboard', '_blank')">
+                <span>Blueprint</span>
+            </div>
+
+            <!-- 8. Powerschool -->
+            <div class="link-btn" onclick="window.open('https://sisasde.nbed.nb.ca/guardian/home.html', '_blank')">
+                <span>Powerschool</span>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>

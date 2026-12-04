@@ -1,1 +1,1 @@
-# School.github.io
+# bmhs-hub.github.io

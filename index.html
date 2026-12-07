@@ -18,11 +18,11 @@
       --text-primary: #111111;
       --text-secondary: #6b7280;
       --text-muted: #9ca3af;
-      --border-light: #f1f5f9;
-      --max-width: 1400px;
+      --border-light: #e5e7eb;
+      --max-width: 1360px; /* 2. 전체 가로 폭 1200~1400px 구간 적용 */
     }
 
-    /* 다크 모드를 원하실 경우 아래 주석을 해제하거나 값을 교체하세요 */
+    /* 다크 모드를 원하실 경우 아래 주석을 해제하세요 */
     /*
     :root {
       --bg: #0a0a0a;
@@ -41,66 +41,48 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100vh;
       background-color: var(--bg);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", "Inter", sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
       overflow-x: clip;
-    }
-
-    /* 데스크톱 및 반쪽 창(Split View)에서 스크롤 없이 100vh 안에 딱 맞추기 */
-    @media (min-width: 580px) and (min-height: 480px) {
-      body {
-        height: 100vh;
-        overflow: hidden;
-      }
     }
 
     /* 1. 상단 헤더 */
     .header {
       max-width: var(--max-width);
-      width: 100%;
+      width: 90%;
       margin: 0 auto;
-      padding: 32px 36px 12px;
+      padding: 40px 0 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--text-primary);
       text-decoration: none;
     }
 
-    /* 2. 메인 3단 칼럼 컨테이너 */
+    /* 1 & 2. 메인 컨테이너: 헤더 아래 여백을 64px로 고정하고 가로 폭 90% (최대 1360px) 확보 */
     .main {
       max-width: var(--max-width);
-      width: 100%;
+      width: 90%;
       margin: 0 auto;
-      padding: 16px 36px 56px;
-      flex: 1;
-      display: flex;
-      align-items: center;
+      padding: 64px 0 80px; /* 강제 수직 중앙 정렬을 풀고 상단 여백을 64px로 고정 */
     }
 
-    /* 가로 3단 대칭 칼럼 그리드 */
+    /* 2. 가로 3단 칼럼 그리드: 열 사이 간격(gap) 56px 적용 */
     .columns-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: clamp(24px, 5vw, 84px);
-      row-gap: 32px;
+      column-gap: 56px;
+      row-gap: 40px;
     }
 
     .column {
@@ -109,13 +91,14 @@
       min-width: 0;
     }
 
+    /* 3. 카테고리 제목: 13px로 키우고 구분선 위아래 여백 확장 */
     .category-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-muted);
-      padding-bottom: 12px;
+      padding-bottom: 16px;
       margin-bottom: 8px;
       border-bottom: 1px solid var(--border-light);
     }
@@ -125,26 +108,28 @@
       flex-direction: column;
     }
 
+    /* 3. 각 줄의 위아래 여백: 상하 패딩 18px 0 적용 */
     .link-card {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(9px, 1.4vh, 14px) 0;
+      padding: 18px 0;
       text-decoration: none;
       color: var(--text-primary);
       transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 3. 항목 텍스트 크기: 19px 적용 */
     .link-title {
-      font-size: clamp(15px, 1.6vw, 21px);
+      font-size: 19px;
       font-weight: 500;
       letter-spacing: -0.018em;
       line-height: 1.35;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding-right: 12px;
+      padding-right: 16px;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -158,8 +143,8 @@
     }
 
     .link-triangle svg {
-      width: 7px;
-      height: 9px;
+      width: 8px;
+      height: 10px;
       display: block;
     }
 
@@ -183,27 +168,33 @@
       }
     }
 
-    /* 반쪽 창(Split View: 580px ~ 960px) 최적화: 3열 유지 + 간격 유연 조정 */
+    /* 반쪽 창(Split View: 580px ~ 960px) 대응 */
     @media (max-width: 960px) {
       .header {
-        padding: 24px 24px 8px;
+        padding-top: 32px;
       }
       .main {
-        padding: 12px 24px 36px;
+        padding-top: 48px;
       }
       .columns-grid {
-        column-gap: clamp(18px, 3.5vw, 36px);
+        column-gap: 32px;
+      }
+      .link-title {
+        font-size: 17px;
+      }
+      .link-card {
+        padding: 15px 0;
       }
     }
 
-    /* 스마트폰 모바일 화면(579px 이하)에서만 1열로 전환 */
+    /* 모바일 화면(579px 이하)에서만 1열로 전환 */
     @media (max-width: 579px) {
       .columns-grid {
         grid-template-columns: 1fr;
-        row-gap: 32px;
+        row-gap: 36px;
       }
       .main {
-        padding: 16px 20px 44px;
+        padding: 36px 0 48px;
       }
       .link-title {
         font-size: 18px;

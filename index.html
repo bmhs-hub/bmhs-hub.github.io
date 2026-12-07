@@ -51,13 +51,12 @@
     body {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       min-height: 100vh;
       overflow-x: clip;
     }
 
     /* 데스크톱 및 반쪽 창(Split View)에서 스크롤 없이 100vh 안에 딱 맞추기 */
-    @media (min-width: 560px) and (min-height: 620px) {
+    @media (min-width: 560px) and (min-height: 580px) {
       body {
         height: 100vh;
         overflow: hidden;
@@ -69,7 +68,7 @@
       max-width: var(--max-width);
       width: 100%;
       margin: 0 auto;
-      padding: 28px 32px 16px;
+      padding: 28px 32px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,19 +83,12 @@
       text-decoration: none;
     }
 
-    .header-meta {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-    }
-
     /* 2. 메인 2x2 사분면 컨테이너 */
     .main {
       max-width: var(--max-width);
       width: 100%;
       margin: 0 auto;
-      padding: 12px 32px;
+      padding: 16px 32px 40px;
       flex: 1;
       display: flex;
       align-items: center;
@@ -108,7 +100,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: clamp(32px, 6vw, 96px);
-      row-gap: clamp(24px, 4vh, 52px);
+      row-gap: clamp(28px, 4.5vh, 56px);
     }
 
     .quadrant {
@@ -191,34 +183,17 @@
       }
     }
 
-    /* 3. 하단 푸터 */
-    .footer {
-      max-width: var(--max-width);
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px 32px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    /* 반쪽 창(Split View: 560px ~ 900px) 최적화: 패딩을 줄여 공간 확보 */
+    /* 반쪽 창(Split View: 560px ~ 900px) 최적화 */
     @media (max-width: 900px) {
       .header {
-        padding: 22px 24px 12px;
+        padding: 22px 24px 8px;
       }
       .main {
-        padding: 8px 24px;
+        padding: 12px 24px 28px;
       }
       .quadrant-grid {
         column-gap: 28px;
         row-gap: 24px;
-      }
-      .footer {
-        padding: 12px 24px 20px;
       }
     }
 
@@ -239,17 +214,16 @@
 </head>
 <body>
 
-  <!-- 상단 헤더 -->
+  <!-- 상단 헤더 (날짜 제거됨) -->
   <header class="header">
     <a href="/" class="brand-title">BMHS Hub</a>
-    <span class="header-meta" id="current-date">Workspace</span>
   </header>
 
   <!-- 본문: 2x2 사분면 그리드 -->
   <main class="main">
     <div class="quadrant-grid">
 
-      <!-- 1. 왼쪽 상단: Workspace (문서 및 클라우드 작업) -->
+      <!-- 1. 왼쪽 상단: Workspace -->
       <section class="quadrant" aria-label="Workspace">
         <h2 class="category-label">01 / Workspace</h2>
         <nav class="links-group">
@@ -271,8 +245,8 @@
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
           </a>
-          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">Gemini</span>
+          <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">ChatGPT</span>
             <span class="link-triangle" aria-hidden="true">
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
@@ -280,7 +254,7 @@
         </nav>
       </section>
 
-      <!-- 2. 오른쪽 상단: School (학교 포털 및 수업) -->
+      <!-- 2. 오른쪽 상단: School -->
       <section class="quadrant" aria-label="School">
         <h2 class="category-label">02 / School</h2>
         <nav class="links-group">
@@ -302,8 +276,8 @@
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
           </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">S1</span>
+          <a href="https://asdeast.nbed.ca/alerts/" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">ASD-E Alerts</span>
             <span class="link-triangle" aria-hidden="true">
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
@@ -311,7 +285,7 @@
         </nav>
       </section>
 
-      <!-- 3. 왼쪽 하단: Projects (개인 작업 및 아카이브) -->
+      <!-- 3. 왼쪽 하단: Projects -->
       <section class="quadrant" aria-label="Projects">
         <h2 class="category-label">03 / Projects</h2>
         <nav class="links-group">
@@ -342,7 +316,7 @@
         </nav>
       </section>
 
-      <!-- 4. 오른쪽 하단: Communication & Schedule (메일 및 일정) -->
+      <!-- 4. 오른쪽 하단: Schedule & Mail -->
       <section class="quadrant" aria-label="Schedule and Mail">
         <h2 class="category-label">04 / Schedule & Mail</h2>
         <nav class="links-group">
@@ -375,23 +349,6 @@
 
     </div>
   </main>
-
-  <!-- 하단 푸터 -->
-  <footer class="footer">
-    <span>© ArchMonth</span>
-    <span>Quick Launcher</span>
-  </footer>
-
-  <!-- 우측 상단에 오늘 날짜 자동 표시 -->
-  <script>
-    const dateEl = document.getElementById('current-date');
-    const now = new Date();
-    dateEl.textContent = now.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric'
-    });
-  </script>
 
 </body>
 </html>

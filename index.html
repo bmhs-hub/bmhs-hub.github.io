@@ -1,180 +1,397 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 학교 버전에 맞춰 심플하게 변경한 탭 제목 -->
-    <title>School</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Hub</title>
+  <meta name="description" content="Personal Workspace & Quick Links Hub.">
+  <meta name="robots" content="noindex, nofollow">
 
-    <!-- 1. 기본 파비콘 (첨부해주신 검은색 학사모 디자인 내장 및 크기 맞춤) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,16 10,38 50,60 82,42.4 82,66 90,66 90,38' fill='%23000000'/%3E%3Cpolygon points='23,51 50,65.8 77,51 77,70 50,84 23,70' fill='%23000000'/%3E%3C/svg%3E">
+  <!-- 파비콘 설정 -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
 
-    <!-- 2. 크롬 지구본 캐시를 완전히 지우고 학사모 파비콘을 강제로 띄우는 스크립트 -->
-    <script>
-        window.addEventListener('load', function() {
-            const oldLinks = document.querySelectorAll("link[rel*='icon']");
-            oldLinks.forEach(el => el.parentNode.removeChild(el));
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text-primary: #111111;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --border-light: #f1f5f9;
+      --max-width: 1400px;
+    }
 
-            // 첨부해주신 이미지와 동일한 학사모 아이콘을 동그라미 크기 비율에 맞춰 PNG로 즉석 생성
-            const canvas = document.createElement('canvas');
-            canvas.width = 128;
-            canvas.height = 128;
-            const ctx = canvas.getContext('2d');
-            const s = 128 / 100;
+    /* 다크 모드를 원하실 경우 아래 주석을 해제하거나 값을 교체하세요 */
+    /*
+    :root {
+      --bg: #0a0a0a;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --border-light: #1f2937;
+    }
+    */
 
-            ctx.fillStyle = '#000000';
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-            // 1) 학사모 윗부분 (마름모 지붕 + 우측 술)
-            ctx.beginPath();
-            ctx.moveTo(50 * s, 16 * s);
-            ctx.lineTo(10 * s, 38 * s);
-            ctx.lineTo(50 * s, 60 * s);
-            ctx.lineTo(82 * s, 42.4 * s);
-            ctx.lineTo(82 * s, 66 * s);
-            ctx.lineTo(90 * s, 66 * s);
-            ctx.lineTo(90 * s, 38 * s);
-            ctx.closePath();
-            ctx.fill();
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard", "Inter", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-            // 2) 학사모 아랫부분 (몸통)
-            ctx.beginPath();
-            ctx.moveTo(23 * s, 51 * s);
-            ctx.lineTo(50 * s, 65.8 * s);
-            ctx.lineTo(77 * s, 51 * s);
-            ctx.lineTo(77 * s, 70 * s);
-            ctx.lineTo(50 * s, 84 * s);
-            ctx.lineTo(23 * s, 70 * s);
-            ctx.closePath();
-            ctx.fill();
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
 
-            const newLink = document.createElement('link');
-            newLink.type = 'image/png';
-            newLink.rel = 'icon';
-            newLink.href = canvas.toDataURL('image/png');
-            document.head.appendChild(newLink);
-        });
-    </script>
+    /* 데스크톱 및 반쪽 창(Split View)에서 스크롤 없이 100vh 안에 딱 맞추기 */
+    @media (min-width: 560px) and (min-height: 620px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-        }
-        
-        body { 
-            font-family: 'Inter', 'Noto Sans KR', sans-serif;
-            background-color: #000000; /* 리얼 블랙 배경 */
-            color: #111111;
-            display: flex;
-            justify-content: center;
-            align-items: center; /* 화면 수직/수평 중앙 정렬 */
-            min-height: 100vh;
-            padding: 40px 16px;
-        }
+    /* 1. 상단 헤더 */
+    .header {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 32px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 500px;
-            text-align: center;
-        }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
 
-        /* 링크 버튼 모음 영역 */
-        .links-container {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+    .header-meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
 
-        /* 둥근 직사각형 버튼 */
-        .link-btn {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            min-height: 68px;
-            padding: 12px 24px;
-            background-color: #e2e2e2; 
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #111111;
-            cursor: pointer; /* 마우스 올렸을 때 손가락 모양 유지 */
-            /* 배경색 전환을 0.2초 동안 부드럽게 설정 */
-            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-            user-select: none; /* 텍스트 드래그 방지 */
-        }
+    /* 2. 메인 2x2 사분면 컨테이너 */
+    .main {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 32px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
 
-        .link-btn:hover {
-            background-color: #888888; /* 호버 시 사진 속 회색 톤으로 변경 */
-            transform: scale(1.01);
-            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-        }
+    /* 반쪽 화면(560px 이상)에서도 무조건 2x2 유지 */
+    .quadrant-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(32px, 6vw, 96px);
+      row-gap: clamp(24px, 4vh, 52px);
+    }
 
-        /* 구역 나눔 구분선 스타일 */
-        .section-divider {
-            height: 1px;
-            background-color: #000000; 
-            margin: 12px 0;
-            width: 100%;
-        }
-    </style>
+    .quadrant {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .category-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding-bottom: 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .links-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-card {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: clamp(7px, 1.1vh, 12px) 0;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-title {
+      font-size: clamp(16px, 1.8vw, 21px);
+      font-weight: 500;
+      letter-spacing: -0.018em;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 16px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-triangle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .link-triangle svg {
+      width: 7px;
+      height: 9px;
+      display: block;
+    }
+
+    /* 전체 사분면 통합 디밍(Dimming) 호버 인터랙션 */
+    @media (hover: hover) {
+      .quadrant-grid:hover .link-card {
+        opacity: 0.25;
+      }
+
+      .quadrant-grid:hover .link-card:hover {
+        opacity: 1;
+      }
+
+      .link-card:hover .link-title {
+        transform: translateX(4px);
+      }
+
+      .link-card:hover .link-triangle {
+        color: var(--text-primary);
+        transform: translateX(-4px);
+      }
+    }
+
+    /* 3. 하단 푸터 */
+    .footer {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 32px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* 반쪽 창(Split View: 560px ~ 900px) 최적화: 패딩을 줄여 공간 확보 */
+    @media (max-width: 900px) {
+      .header {
+        padding: 22px 24px 12px;
+      }
+      .main {
+        padding: 8px 24px;
+      }
+      .quadrant-grid {
+        column-gap: 28px;
+        row-gap: 24px;
+      }
+      .footer {
+        padding: 12px 24px 20px;
+      }
+    }
+
+    /* 스마트폰 모바일 화면(559px 이하)에서만 1열로 전환 */
+    @media (max-width: 559px) {
+      .quadrant-grid {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+      }
+      .main {
+        padding: 16px 20px 40px;
+      }
+      .link-title {
+        font-size: 18px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- 심플 링크 버튼 모음 -->
-        <div class="links-container">
-            
-            <!-- 1. Essay -->
-            <div class="link-btn" onclick="window.open('https://nbed-my.sharepoint.com/my?id=%2Fpersonal%2Fkevkwo81404%5Fnbss%5Fnbed%5Fnb%5Fca%2FDocuments%2FMe%2Fessay%2F2026&viewid=ae799b24%2D2560%2D42f8%2D8305%2Dd823f9556042&share=cgoj9%5FruuyytQZlQmNL9oS%5FTEgUDDph8tbezdxmYUpH1NnLcpA', '_blank')">
-                <span>Essay</span>
-            </div>
+  <!-- 상단 헤더 -->
+  <header class="header">
+    <a href="/" class="brand-title">BMHS Hub</a>
+    <span class="header-meta" id="current-date">Workspace</span>
+  </header>
 
-            <!-- 2. Portfolio -->
-            <div class="link-btn" onclick="window.open('https://drive.google.com', '_blank')">
-                <span>Portfolio</span>
-            </div>
+  <!-- 본문: 2x2 사분면 그리드 -->
+  <main class="main">
+    <div class="quadrant-grid">
 
-            <!-- 3. Canva -->
-            <div class="link-btn" onclick="window.open('https://www.canva.com/', '_blank')">
-                <span>Canva</span>
-            </div>
+      <!-- 1. 왼쪽 상단: Workspace (문서 및 클라우드 작업) -->
+      <section class="quadrant" aria-label="Workspace">
+        <h2 class="category-label">01 / Workspace</h2>
+        <nav class="links-group">
+          <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Google Drive</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Note LM</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Canva</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Gemini</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+        </nav>
+      </section>
 
-            <!-- 4. Github -->
-            <div class="link-btn" onclick="window.open('https://notebook.google.com/?icid=home_maincta&original_referer=https:%2F%2Fnotebook.google%23&pli=1', '_blank')">
-                <span>Note LM</span>
-            </div>
+      <!-- 2. 오른쪽 상단: School (학교 포털 및 수업) -->
+      <section class="quadrant" aria-label="School">
+        <h2 class="category-label">02 / School</h2>
+        <nav class="links-group">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">BMHS</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Powerschool</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Blueprint</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">S1</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+        </nav>
+      </section>
 
-            <!-- 구역 나눔 구분선 -->
-            <div class="section-divider"></div>
+      <!-- 3. 왼쪽 하단: Projects (개인 작업 및 아카이브) -->
+      <section class="quadrant" aria-label="Projects">
+        <h2 class="category-label">03 / Projects</h2>
+        <nav class="links-group">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Essay</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Portfolio</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Yearbook</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://archmonth.me" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">ArchMonth</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+        </nav>
+      </section>
 
-            <!-- 5. BMHS -->
-            <div class="link-btn" onclick="window.open('https://bmhs.nbed.ca/bmhs-bell-schedule-2025-26/', '_blank')">
-                <span>BMHS</span>
-            </div>
+      <!-- 4. 오른쪽 하단: Communication & Schedule (메일 및 일정) -->
+      <section class="quadrant" aria-label="Schedule and Mail">
+        <h2 class="category-label">04 / Schedule & Mail</h2>
+        <nav class="links-group">
+          <a href="https://outlook.office.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Outlook</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Calendar</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="https://teams.microsoft.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Teams</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">School Portal</span>
+            <span class="link-triangle" aria-hidden="true">
+              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
+            </span>
+          </a>
+        </nav>
+      </section>
 
-            <!-- 6. Yearbook -->
-            <div class="link-btn" onclick="window.open('https://yearbookavenue.jostens.com/yto/login', '_blank')">
-                <span>Yearbook</span>
-            </div>
-
-            <!-- 7. Blueprint -->
-            <div class="link-btn" onclick="window.open('https://app.myblueprint.ca/?returnUrl=/student/dashboard', '_blank')">
-                <span>Blueprint</span>
-            </div>
-
-            <!-- 8. Powerschool -->
-            <div class="link-btn" onclick="window.open('https://sisasde.nbed.nb.ca/guardian/home.html', '_blank')">
-                <span>Powerschool</span>
-            </div>
-            
-        </div>
     </div>
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="footer">
+    <span>© ArchMonth</span>
+    <span>Quick Launcher</span>
+  </footer>
+
+  <!-- 우측 상단에 오늘 날짜 자동 표시 -->
+  <script>
+    const dateEl = document.getElementById('current-date');
+    const now = new Date();
+    dateEl.textContent = now.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric'
+    });
+  </script>
 
 </body>
 </html>

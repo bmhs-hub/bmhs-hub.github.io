@@ -56,7 +56,7 @@
     }
 
     /* 데스크톱 및 반쪽 창(Split View)에서 스크롤 없이 100vh 안에 딱 맞추기 */
-    @media (min-width: 560px) and (min-height: 580px) {
+    @media (min-width: 580px) and (min-height: 480px) {
       body {
         height: 100vh;
         overflow: hidden;
@@ -68,7 +68,7 @@
       max-width: var(--max-width);
       width: 100%;
       margin: 0 auto;
-      padding: 28px 32px 12px;
+      padding: 32px 36px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -83,27 +83,27 @@
       text-decoration: none;
     }
 
-    /* 2. 메인 2x2 사분면 컨테이너 */
+    /* 2. 메인 3단 칼럼 컨테이너 */
     .main {
       max-width: var(--max-width);
       width: 100%;
       margin: 0 auto;
-      padding: 16px 32px 40px;
+      padding: 16px 36px 56px;
       flex: 1;
       display: flex;
       align-items: center;
     }
 
-    /* 반쪽 화면(560px 이상)에서도 무조건 2x2 유지 */
-    .quadrant-grid {
+    /* 가로 3단 대칭 칼럼 그리드 */
+    .columns-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(32px, 6vw, 96px);
-      row-gap: clamp(28px, 4.5vh, 56px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(24px, 5vw, 84px);
+      row-gap: 32px;
     }
 
-    .quadrant {
+    .column {
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -113,10 +113,10 @@
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
-      padding-bottom: 10px;
-      margin-bottom: 6px;
+      padding-bottom: 12px;
+      margin-bottom: 8px;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -130,21 +130,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: clamp(7px, 1.1vh, 12px) 0;
+      padding: clamp(9px, 1.4vh, 14px) 0;
       text-decoration: none;
       color: var(--text-primary);
       transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .link-title {
-      font-size: clamp(16px, 1.8vw, 21px);
+      font-size: clamp(15px, 1.6vw, 21px);
       font-weight: 500;
       letter-spacing: -0.018em;
-      line-height: 1.3;
+      line-height: 1.35;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding-right: 16px;
+      padding-right: 12px;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -163,13 +163,13 @@
       display: block;
     }
 
-    /* 전체 사분면 통합 디밍(Dimming) 호버 인터랙션 */
+    /* 전체 3단 칼럼 통합 디밍(Dimming) 호버 인터랙션 */
     @media (hover: hover) {
-      .quadrant-grid:hover .link-card {
+      .columns-grid:hover .link-card {
         opacity: 0.25;
       }
 
-      .quadrant-grid:hover .link-card:hover {
+      .columns-grid:hover .link-card:hover {
         opacity: 1;
       }
 
@@ -183,28 +183,27 @@
       }
     }
 
-    /* 반쪽 창(Split View: 560px ~ 900px) 최적화 */
-    @media (max-width: 900px) {
+    /* 반쪽 창(Split View: 580px ~ 960px) 최적화: 3열 유지 + 간격 유연 조정 */
+    @media (max-width: 960px) {
       .header {
-        padding: 22px 24px 8px;
+        padding: 24px 24px 8px;
       }
       .main {
-        padding: 12px 24px 28px;
+        padding: 12px 24px 36px;
       }
-      .quadrant-grid {
-        column-gap: 28px;
-        row-gap: 24px;
+      .columns-grid {
+        column-gap: clamp(18px, 3.5vw, 36px);
       }
     }
 
-    /* 스마트폰 모바일 화면(559px 이하)에서만 1열로 전환 */
-    @media (max-width: 559px) {
-      .quadrant-grid {
+    /* 스마트폰 모바일 화면(579px 이하)에서만 1열로 전환 */
+    @media (max-width: 579px) {
+      .columns-grid {
         grid-template-columns: 1fr;
-        row-gap: 28px;
+        row-gap: 32px;
       }
       .main {
-        padding: 16px 20px 40px;
+        padding: 16px 20px 44px;
       }
       .link-title {
         font-size: 18px;
@@ -214,18 +213,18 @@
 </head>
 <body>
 
-  <!-- 상단 헤더 (날짜 제거됨) -->
+  <!-- 상단 헤더 -->
   <header class="header">
     <a href="/" class="brand-title">BMHS Hub</a>
   </header>
 
-  <!-- 본문: 2x2 사분면 그리드 -->
+  <!-- 본문: 가로 3단 대칭 칼럼 그리드 -->
   <main class="main">
-    <div class="quadrant-grid">
+    <div class="columns-grid">
 
-      <!-- 1. 왼쪽 상단: Workspace -->
-      <section class="quadrant" aria-label="Workspace">
-        <h2 class="category-label">01 / Workspace</h2>
+      <!-- 1. WORKSPACE -->
+      <section class="column" aria-label="Workspace">
+        <h2 class="category-label">WORKSPACE</h2>
         <nav class="links-group">
           <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
             <span class="link-title">Google Drive</span>
@@ -245,8 +244,8 @@
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
           </a>
-          <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">ChatGPT</span>
+          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
+            <span class="link-title">Gemini</span>
             <span class="link-triangle" aria-hidden="true">
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
@@ -254,9 +253,9 @@
         </nav>
       </section>
 
-      <!-- 2. 오른쪽 상단: School -->
-      <section class="quadrant" aria-label="School">
-        <h2 class="category-label">02 / School</h2>
+      <!-- 2. SCHOOL -->
+      <section class="column" aria-label="School">
+        <h2 class="category-label">SCHOOL</h2>
         <nav class="links-group">
           <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
             <span class="link-title">BMHS</span>
@@ -277,7 +276,7 @@
             </span>
           </a>
           <a href="https://asdeast.nbed.ca/alerts/" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">ASD-E Alerts</span>
+            <span class="link-title">Snow Day</span>
             <span class="link-triangle" aria-hidden="true">
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
@@ -285,9 +284,9 @@
         </nav>
       </section>
 
-      <!-- 3. 왼쪽 하단: Projects -->
-      <section class="quadrant" aria-label="Projects">
-        <h2 class="category-label">03 / Projects</h2>
+      <!-- 3. PROJECTS -->
+      <section class="column" aria-label="Projects">
+        <h2 class="category-label">PROJECTS</h2>
         <nav class="links-group">
           <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
             <span class="link-title">Essay</span>
@@ -309,37 +308,6 @@
           </a>
           <a href="https://archmonth.me" target="_blank" rel="noopener noreferrer" class="link-card">
             <span class="link-title">ArchMonth</span>
-            <span class="link-triangle" aria-hidden="true">
-              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
-            </span>
-          </a>
-        </nav>
-      </section>
-
-      <!-- 4. 오른쪽 하단: Schedule & Mail -->
-      <section class="quadrant" aria-label="Schedule and Mail">
-        <h2 class="category-label">04 / Schedule & Mail</h2>
-        <nav class="links-group">
-          <a href="https://outlook.office.com" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">Outlook</span>
-            <span class="link-triangle" aria-hidden="true">
-              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="https://calendar.google.com" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">Calendar</span>
-            <span class="link-triangle" aria-hidden="true">
-              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="https://teams.microsoft.com" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">Teams</span>
-            <span class="link-triangle" aria-hidden="true">
-              <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
-            </span>
-          </a>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="link-card">
-            <span class="link-title">School Portal</span>
             <span class="link-triangle" aria-hidden="true">
               <svg viewBox="0 0 8 10" fill="none"><path d="M0 5L8 0V10L0 5Z" fill="currentColor"/></svg>
             </span>
